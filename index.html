@@ -202,7 +202,9 @@ function cands(src){
   if(!src)return[];
   const clean=src.replace(/^\/+/,'');
   const base=clean.replace(/\.[a-z0-9]+$/i,'');
-  const list=[clean,...EXT.map(e=>`${base}.${e}`)];
+  const G=(window.SHOW||{}).repo;
+  const mirrors=G?[`https://cdn.jsdelivr.net/gh/${G}@main/${clean}`,`https://raw.githubusercontent.com/${G}/main/${clean}`]:[];
+  const list=[clean,...mirrors,...EXT.map(e=>`${base}.${e}`)];
   if(!/^images\//i.test(clean))list.push(...EXT.map(e=>`images/${base}.${e}`));
   return [...new Set(list)];
 }

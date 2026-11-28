@@ -39,5 +39,7 @@ window.SHOW = {
   title: "Kwentuhog: A Bedtime Story",
   venue: "GTJ Blackbox Studio, 6th Floor",
   stories: ["Sleep Buddies", "Sagada", "Deadline", "A Day INA: LIVE!"],
-  site: "https://www.actavenue.org"
+  site: "https://www.actavenue.org",
+  // backup source for images if the site host misses them
+  repo: "TheAngelSabathiel/KwentuhogGame"
 };
