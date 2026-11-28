@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR Poster · REYAL or AH-EE!?</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#2a2238;font:16px/1.4 Manrope,sans-serif;color:#f5f0fc}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 16px;background:#0b0616}
+.bar input{flex:1;min-width:220px;font:16px Manrope,sans-serif;padding:10px;border-radius:8px;border:0}
+.bar button{font:700 15px Manrope,sans-serif;padding:10px 16px;border-radius:8px;border:0;background:#e9d29f;color:#22163a;cursor:pointer}
+.page{width:210mm;min-height:297mm;margin:16px auto;padding:22mm 18mm 16mm;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;
+background:radial-gradient(90% 50% at 0% 0%,#3b1f6e 0%,transparent 60%),radial-gradient(70% 45% at 100% 40%,#5a1d55 0%,transparent 65%),radial-gradient(90% 45% at 50% 105%,#26306e 0%,transparent 65%),#110a20;
+-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page::before{content:"";position:absolute;inset:9mm;border:1px solid #e9d29f66;border-radius:6mm;pointer-events:none}
+.kick{font-weight:700;color:#e9d29f;font-size:15px;margin:0 0 6mm}
+h1{font-family:Fraunces,serif;font-weight:500;font-size:84px;line-height:.95;margin:0;letter-spacing:-.02em}
+h1 i{font-weight:400;color:#e9d29f;font-size:.6em}
+.r{color:#d6ceff}.a{color:#ffcce6}
+.sub{font-family:Fraunces,serif;font-style:italic;font-size:26px;margin:8mm 0 0;color:#e2d9f3}
+.qr{margin:10mm 0 9mm;padding:7mm;background:#fff;border-radius:8mm;box-shadow:0 0 0 2px #e9d29f,0 20px 60px #0009}
+.qr img,.qr canvas{display:block;width:105mm!important;height:105mm!important}
+.steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-weight:700;font-size:15px}
+.steps span{border-radius:999px;padding:7px 15px;border:1px solid #ffffff33;color:#e2d9f3}
+.steps span:last-child{border-color:#e9d29f;color:#e9d29f}
+.url{margin-top:auto;font-size:14px;color:#8a7fa6;word-break:break-all}
+.foot{font-family:Fraunces,serif;font-weight:500;font-size:24px;margin-top:4px;color:#e9d29f}
+@media print{body{background:#fff}.bar{display:none}.page{margin:0}@page{size:A4;margin:0}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <input id="u" aria-label="Game URL">
+  <button id="go">Update QR</button>
+  <button onclick="window.print()">Print</button>
+</div>
+<div class="page">
+  <p class="kick">Kwentuhog · A Stairwell Game</p>
+  <h1><span class="r">REYAL</span><br><i>or</i> <span class="a">AH-EE!?</span></h1>
+  <p class="sub">Real or AI? Scan bago umakyat.</p>
+  <div class="qr" id="qr"></div>
+  <div class="steps"><span>1 Scan</span><span>2 Climb</span><span>3 Guess</span><span>6F Enjoy the show</span></div>
+  <p class="url" id="show"></p>
+  <p class="foot">Kwentuhog: A Bedtime Story</p>
+</div>
+<script>
+{
+const p=new URLSearchParams(location.search);
+const def=p.get('url')||location.origin+'/';
+const u=document.getElementById('u');u.value=def;
+function draw(){
+  const box=document.getElementById('qr');box.innerHTML='';
+  new QRCode(box,{text:u.value.trim(),width:1024,height:1024,colorDark:'#1a1030',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+  document.getElementById('show').textContent=u.value.trim().replace(/^https?:\/\//,'').replace(/\/$/,'');
+}
+document.getElementById('go').onclick=draw;
+draw();
+}
+</script>
+</body>
+</html>
