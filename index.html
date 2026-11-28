@@ -195,8 +195,22 @@ const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({i,picks,stage}))
 const restore=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.picks)&&s.i<=N){i=s.i;picks=s.picks;stage=s.stage}}catch(e){}};
 
 // preload every image now, signal in stairwells can be weak
-const cache={};let loaded=0;const all=[...new Set(R.flatMap(r=>[r.img,r.reveal]).filter(Boolean))];
-all.forEach(src=>{const im=new Image();im.onload=im.onerror=()=>{loaded++;$('loadNote').textContent=loaded<all.length?`Loading images… ${loaded}/${all.length}`:'All set. Tap start when you reach the stairs.'};im.src=src;cache[src]=im});
+// find each image even if it's .png/.jpeg/.webp or uppercase, then preload it
+const EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP','gif','avif','heic'];
+const found={};
+function cands(src){
+  if(!src)return[];
+  const clean=src.replace(/^\/+/,'');
+  const base=clean.replace(/\.[a-z0-9]+$/i,'');
+  const list=[clean,...EXT.map(e=>`${base}.${e}`)];
+  if(!/^images\//i.test(clean))list.push(...EXT.map(e=>`images/${base}.${e}`));
+  return [...new Set(list)];
+}
+function probe(src){return new Promise(res=>{const c=cands(src);let k=0;const t=()=>{if(k>=c.length)return res(null);const im=new Image();im.onload=()=>res(c[k]);im.onerror=()=>{k++;t()};im.src=c[k]};t()})}
+const all=[...new Set(R.flatMap(r=>[r.img,r.reveal]).filter(Boolean))];
+let loaded=0,missing=[];
+const note=()=>{$('loadNote').textContent=loaded<all.length?`Loading images… ${loaded}/${all.length}`:missing.length?`Can't find: ${missing.join(', ')}`:'All set. Tap start when you reach the stairs.'};
+all.forEach(src=>probe(src).then(ok=>{if(ok)found[src]=ok;else missing.push(src);loaded++;note()}));
 if(!all.length)$('loadNote').textContent='';
 
 const score=()=>picks.filter((p,k)=>p===R[k]?.ans).length;
@@ -209,7 +223,12 @@ function show(id){
   document.body.classList.toggle('night',id==='sEnd');
   window.scrollTo(0,0);
 }
-function imgTag(src,alt){return src?`<img src="${esc(src)}" alt="${esc(alt)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',innerHTML:'<b>Image missing</b>Check the /images folder'}))">`:''}
+function imgTag(src,alt){
+  if(!src)return '';
+  const list=found[src]?[found[src]]:cands(src);
+  return `<img src="${esc(list[0])}" alt="${esc(alt)}" data-c="${esc(JSON.stringify(list))}" data-k="0" onerror="nextImg(this)">`;
+}
+window.nextImg=el=>{const c=JSON.parse(el.dataset.c);const k=+el.dataset.k+1;if(k<c.length){el.dataset.k=k;el.src=c[k]}else el.replaceWith(Object.assign(document.createElement('div'),{className:'ph',innerHTML:'<b>Image missing</b>Check the images folder'}))};
 
 function renderPlay(){
   const r=R[i];locked=false;stage='play';persist();
