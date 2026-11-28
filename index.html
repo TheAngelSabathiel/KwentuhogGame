@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#110a20">
+<title>REYAL or AH-EE!?</title>
+<meta name="description" content="Real or AI? A stairwell game on the way to Kwentuhog: A Bedtime Story.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..600,0..100;1,9..144,400..600,0..100&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#110a20;--ink:#f5f0fc;--soft:#b4a9cf;--dim:#8a7fa6;--gold:#e9d29f;--gold2:#c9a96a;
+--real:#a493ff;--ai:#ff94c9;--glass:rgba(255,255,255,.055);--hair:rgba(255,255,255,.12);
+--disp:Fraunces,Georgia,serif;--body:Manrope,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased;
+background:radial-gradient(90% 55% at 0% 0%,#3b1f6e 0%,transparent 60%),radial-gradient(70% 45% at 100% 35%,#5a1d55 0%,transparent 65%),radial-gradient(90% 50% at 50% 110%,#26306e 0%,transparent 65%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.7;
+background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 64% 42%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 66%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 78%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 44% 90%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 52% 8%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 48%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 94% 56%,#fff 50%,transparent 51%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{position:relative;z-index:1;max-width:540px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;
+padding:calc(18px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.logo{font-family:var(--disp);font-weight:600;font-size:23px;line-height:1;margin:0;letter-spacing:-.01em;font-variation-settings:"SOFT" 100,"opsz" 72}
+.logo .or{font-style:italic;font-weight:400;color:var(--gold);margin:0 .12em}
+.r{background:linear-gradient(120deg,#d3caff,#9d88ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.a{background:linear-gradient(120deg,#ffd0e7,#ff86c2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.score{font-size:13px;font-weight:600;color:var(--soft);background:var(--glass);border:1px solid var(--hair);border-radius:999px;padding:7px 14px;backdrop-filter:blur(12px)}
+.score b{color:var(--gold);font-weight:700;margin-left:4px}
+/* floor meter */
+.floors{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:22px;align-items:end}
+.floors i{position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-style:normal;font-weight:600;font-size:11px;color:var(--dim);border-bottom:1px solid var(--hair);border-left:1px solid var(--hair);border-radius:0 0 0 6px}
+.floors i:nth-child(1){height:20px}.floors i:nth-child(2){height:26px}.floors i:nth-child(3){height:32px}
+.floors i:nth-child(4){height:38px}.floors i:nth-child(5){height:44px}.floors i:nth-child(6){height:50px}
+.floors i.done{color:var(--soft);border-color:var(--gold2)}
+.floors i.cur{color:var(--gold);border-color:var(--gold);text-shadow:0 0 12px #e9d29f99}
+.floors i.cur::after{content:"";position:absolute;bottom:-4px;left:-4px;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.floors i.goal{color:var(--gold2)}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
+/* start */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.split div{padding:30px 14px 26px;text-align:center;border-radius:22px;border:1px solid var(--hair);backdrop-filter:blur(14px)}
+.split .sr{background:linear-gradient(170deg,rgba(164,147,255,.26),rgba(164,147,255,.05));padding-right:28px}
+.split .sa{background:linear-gradient(170deg,rgba(255,148,201,.24),rgba(255,148,201,.05));padding-left:28px}
+.split b{font-family:var(--disp);font-weight:500;font-size:clamp(32px,9.5vw,44px);line-height:1;display:block;letter-spacing:-.02em;font-variation-settings:"SOFT" 100,"opsz" 144}
+.split .sr b{color:#d6ceff}.split .sa b{color:#ffcce6}
+.split small{display:block;font-size:12.5px;line-height:1.45;margin-top:10px;color:var(--soft)}
+.split::after{content:"or";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--disp);font-style:italic;font-size:19px;color:var(--gold);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#1a1030;border:1px solid var(--gold2);box-shadow:0 0 0 6px #110a20aa,0 0 26px #e9d29f40}
+.intro{margin:30px 2px 0}
+.kicker{font-size:13px;color:var(--gold);font-weight:600;margin:0 0 10px}
+.intro h2{font-family:var(--disp);font-weight:500;font-size:34px;line-height:1.08;margin:0 0 12px;letter-spacing:-.02em;font-variation-settings:"SOFT" 100,"opsz" 144}
+.intro h2 em{color:var(--gold);font-weight:400}
+.intro p{margin:0 0 10px;color:#ddd5ee}
+.muted{color:var(--dim)!important;font-size:13.5px}
+.spacer{flex:1;min-height:22px}
+.btn{width:100%;min-height:58px;border-radius:999px;font-weight:700;font-size:16px;letter-spacing:.01em;color:#22163a;
+background:linear-gradient(135deg,#f6e6c0,#e2c487 55%,#c9a96a);box-shadow:0 10px 30px -8px #e9d29f80,inset 0 1px 0 #fff8;transition:transform .2s var(--ease),box-shadow .2s}
+.btn:active{transform:scale(.985)}
+/* play */
+.q{display:flex;align-items:baseline;gap:10px;font-family:var(--disp);font-weight:500;font-size:30px;margin:0 0 14px;line-height:1;letter-spacing:-.02em}
+.q small{font-family:var(--body);font-size:13px;color:var(--dim);font-weight:600;letter-spacing:0}
+.frame{position:relative;padding:8px;border-radius:26px;background:linear-gradient(160deg,#e9d29f66,#ffffff14 30%,#ffffff0a 70%,#ff94c955);flex:1;min-height:240px;max-height:56vh;box-shadow:0 30px 60px -20px #000c;display:grid}
+.frame>*{border-radius:19px}
+.frame img{width:100%;height:100%;object-fit:contain;display:block;background:#0b0616}
+.ph{height:100%;display:grid;place-content:center;text-align:center;color:var(--dim);padding:20px;background:#0b0616}
+.ph b{display:block;font-family:var(--disp);font-weight:500;color:var(--ink);font-size:22px;margin-bottom:4px}
+.buzz{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.bz{position:relative;min-height:86px;border-radius:22px;font-family:var(--disp);font-weight:500;font-size:clamp(26px,8vw,34px);letter-spacing:-.01em;touch-action:manipulation;border:1px solid var(--hair);transition:transform .15s var(--ease)}
+.bz:active{transform:scale(.97)}
+.bz.rb{background:linear-gradient(165deg,#7d67ff,#4b2fc4);color:#fff;box-shadow:0 16px 34px -12px #7d67ffaa,inset 0 1px 0 #ffffff40}
+.bz.ab{background:linear-gradient(165deg,#ff7dbd,#b9327f);color:#fff;box-shadow:0 16px 34px -12px #ff7dbdaa,inset 0 1px 0 #ffffff40}
+.bz span{display:block;font-family:var(--body);font-size:11.5px;font-weight:600;opacity:.8;margin-top:2px;letter-spacing:0}
+.safety{text-align:center;font-size:12.5px;color:var(--dim);margin:14px 0 0}
+/* reveal */
+.rv{border-radius:26px;overflow:hidden;background:rgba(20,12,38,.7);border:1px solid var(--hair);backdrop-filter:blur(16px);box-shadow:0 30px 60px -20px #000c}
+.rtop{padding:22px 20px 20px;position:relative}
+.rtop.real{background:linear-gradient(160deg,#6f58ff,#3d2399)}
+.rtop.ai{background:linear-gradient(160deg,#ff74b8,#9c2a6c)}
+.tag{display:inline-flex;gap:6px;align-items:center;background:#ffffff24;border:1px solid #ffffff38;color:#fff;font-weight:600;border-radius:999px;padding:4px 11px;font-size:12px;margin-bottom:12px}
+.rtop h2{font-family:var(--disp);font-weight:500;font-size:clamp(32px,10vw,42px);line-height:1.02;margin:0;letter-spacing:-.02em;font-variation-settings:"SOFT" 100,"opsz" 144}
+.rtop p{margin:8px 0 0;font-weight:500;font-size:16px;opacity:.92}
+.rthumb{background:#0b0616;max-height:32vh;display:grid;place-items:center;overflow:hidden}
+.rthumb img{width:100%;max-height:32vh;object-fit:contain;display:block}
+.note{padding:18px 20px 20px;margin:0;font-size:16px;color:#e4dcf3;font-family:var(--disp);font-style:italic;font-weight:400;line-height:1.5}
+.climb{margin:18px 2px 12px;font-weight:600;font-size:14px;text-align:center;color:var(--gold)}
+.pop{animation:pop .6s var(--ease)}
+@keyframes pop{from{transform:translateY(14px);opacity:0;filter:blur(6px)}to{transform:none;opacity:1;filter:none}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+/* end */
+body.night .score,body.night .floors{display:none}
+.sky{position:relative;border-radius:28px;overflow:hidden;background:radial-gradient(120% 70% at 85% 0%,#4c2f8f 0%,#24164a 45%,#140c28 100%);border:1px solid var(--hair);padding:28px 22px 24px;box-shadow:0 40px 80px -30px #000}
+.sky svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sky>*:not(svg){position:relative}
+.floor6{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);border:1px solid var(--gold2);border-radius:999px;padding:4px 11px}
+.sky h2{font-family:var(--disp);font-weight:400;font-style:italic;font-size:clamp(42px,13vw,58px);line-height:.98;margin:18px 0 10px;color:var(--gold);max-width:72%;letter-spacing:-.02em;text-shadow:0 0 30px #e9d29f55;font-variation-settings:"SOFT" 100,"opsz" 144}
+.sky .show{font-family:var(--disp);font-size:21px;font-weight:500;margin:0}
+.sky .venue{color:var(--soft);margin:3px 0 20px;font-size:13.5px}
+.res{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--hair);padding-top:16px}
+.res b{font-family:var(--disp);font-weight:500;font-size:50px;line-height:1;color:#fff;letter-spacing:-.02em}
+.res span{color:var(--soft);font-size:14px}
+.stories{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;counter-reset:s}
+.stories li{counter-increment:s;background:#ffffff0d;border:1px solid var(--hair);border-radius:14px;padding:11px 12px;font-family:var(--disp);font-weight:500;font-size:15px}
+.stories li::before{content:counter(s);display:block;font-family:var(--body);font-size:11px;color:var(--gold);font-weight:700;margin-bottom:2px}
+.hush{margin:20px 0 0;color:#e2d9f3;font-family:var(--disp);font-style:italic;font-size:17px;line-height:1.45}
+.recap{list-style:none;padding:0;margin:16px 0 0;font-size:13.5px;color:var(--soft)}
+.recap li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff12}
+.recap .y{color:var(--gold);font-weight:700}.recap .n{color:#ff9ccf;font-weight:700}
+.nightbtn{margin-top:20px}
+.site{display:block;text-align:center;color:var(--dim);margin-top:14px;font-size:13px;text-decoration:none;border-bottom:1px solid transparent}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1 class="logo"><span class="r">REYAL</span><span class="or">or</span><span class="a">AH-EE!?</span></h1>
+    <span class="score" id="scoreChip" hidden>Score <b id="scoreNow">0</b></span>
+  </div>
+  <div class="floors" id="floors" aria-hidden="true"></div>
+
+  <section class="screen on" id="sStart">
+    <div class="split">
+      <div class="sr"><b>REYAL</b><small>Human-made. Photo, edited, or drawn, basta tao ang gumawa.</small></div>
+      <div class="sa"><b>AH-EE</b><small>AI-generated.</small></div>
+    </div>
+    <div class="intro">
+      <p class="kicker">On the way to Kwentuhog</p>
+      <h2>Akyat na, <em>hula na.</em></h2>
+      <p>One image per floor. Guess if it's REYAL or AH-EE on your way up to the 6th floor.</p>
+      <p class="muted" id="loadNote">Loading images…</p>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn" id="playBtn">Start climbing</button>
+  </section>
+
+  <section class="screen" id="sPlay">
+    <h2 class="q" id="qTitle"></h2>
+    <div class="frame" id="frame"></div>
+    <div class="buzz">
+      <button class="bz rb" id="bR">REYAL<span>Human-made</span></button>
+      <button class="bz ab" id="bA">AH-EE<span>AI-generated</span></button>
+    </div>
+    <p class="safety">Hawak sa railing. Huminto bago mag-tap.</p>
+  </section>
+
+  <section class="screen" id="sReveal">
+    <div class="rv pop" id="rv"></div>
+    <p class="climb" id="climb"></p>
+    <div class="spacer"></div>
+    <button class="btn" id="nextBtn">Next floor</button>
+  </section>
+
+  <section class="screen" id="sEnd">
+    <div class="sky pop">
+      <svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e9d29f" stop-opacity=".55"/><stop offset="1" stop-color="#e9d29f" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="330" cy="70" r="90" fill="url(#g)"/>
+        <circle cx="330" cy="70" r="34" fill="#e9d29f"/><circle cx="346" cy="60" r="30" fill="#2e1d5e"/>
+        <g fill="#fff" id="stars"></g>
+      </svg>
+      <span class="floor6">6F</span>
+      <h2>Enjoy the show!</h2>
+      <p class="show" id="showTitle"></p>
+      <p class="venue" id="showVenue"></p>
+      <div class="res"><b id="final"></b><span id="finalMsg"></span></div>
+      <ul class="stories" id="stories"></ul>
+      <p class="hush">Four stories, one bed. Phones on silent, lights out na. Sweet dreams.</p>
+      <ul class="recap" id="recap"></ul>
+    </div>
+    <button class="btn nightbtn" id="againBtn">Play again</button>
+    <a class="site" id="site" href="#"></a>
+  </section>
+</div>
+
+<script src="rounds.js"></script>
+<script>
+{
+const R=window.ROUNDS||[],S=window.SHOW||{};
+const COPY={
+ RR:{h:'REAL',t:'Correct'},
+ RA:{h:'REAL',t:'Wrong'},
+ AR:{h:'AI',t:'Wrong'},
+ AA:{h:'AI',t:'Correct'}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=R.length;
+let i=0,picks=[],locked=false,stage='start';
+const KEY='reyal-ahee-v1';
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({i,picks,stage}))}catch(e){}};
+const restore=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.picks)&&s.i<=N){i=s.i;picks=s.picks;stage=s.stage}}catch(e){}};
+
+// preload every image now, signal in stairwells can be weak
+// find each image even if it's .png/.jpeg/.webp or uppercase, then preload it
+const EXT=['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP','gif','avif','heic'];
+const found={};
+function cands(src){
+  if(!src)return[];
+  const clean=src.replace(/^\/+/,'');
+  const base=clean.replace(/\.[a-z0-9]+$/i,'');
+  const G=(window.SHOW||{}).repo;
+  const mirrors=G?[`https://cdn.jsdelivr.net/gh/${G}@main/${clean}`,`https://raw.githubusercontent.com/${G}/main/${clean}`]:[];
+  const list=[clean,...mirrors,...EXT.map(e=>`${base}.${e}`)];
+  if(!/^images\//i.test(clean))list.push(...EXT.map(e=>`images/${base}.${e}`));
+  return [...new Set(list)];
+}
+function probe(src){return new Promise(res=>{const c=cands(src);let k=0;const t=()=>{if(k>=c.length)return res(null);const im=new Image();im.onload=()=>res(c[k]);im.onerror=()=>{k++;t()};im.src=c[k]};t()})}
+const all=[...new Set(R.flatMap(r=>[r.img,r.reveal]).filter(Boolean))];
+let loaded=0,missing=[];
+const note=()=>{$('loadNote').textContent=loaded<all.length?`Loading images… ${loaded}/${all.length}`:missing.length?`Can't find: ${missing.join(', ')}`:'All set. Tap start when you reach the stairs.'};
+all.forEach(src=>probe(src).then(ok=>{if(ok)found[src]=ok;else missing.push(src);loaded++;note()}));
+if(!all.length)$('loadNote').textContent='';
+
+const score=()=>picks.filter((p,k)=>p===R[k]?.ans).length;
+function floors(cur){
+  $('floors').innerHTML=Array.from({length:6},(_,k)=>`<i class="${k<cur?'done':''} ${k===cur?'cur':''} ${k===5?'goal':''}">${k+1}F</i>`).join('');
+}
+function show(id){
+  for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);
+  $('scoreChip').hidden=!(id==='sPlay'||id==='sReveal');
+  document.body.classList.toggle('night',id==='sEnd');
+  window.scrollTo(0,0);
+}
+function imgTag(src,alt){
+  if(!src)return '';
+  const list=found[src]?[found[src]]:cands(src);
+  return `<img src="${esc(list[0])}" alt="${esc(alt)}" data-c="${esc(JSON.stringify(list))}" data-k="0" onerror="nextImg(this)">`;
+}
+window.nextImg=el=>{const c=JSON.parse(el.dataset.c);const k=+el.dataset.k+1;if(k<c.length){el.dataset.k=k;el.src=c[k]}else el.replaceWith(Object.assign(document.createElement('div'),{className:'ph',innerHTML:'<b>Image missing</b>Check the images folder'}))};
+
+function renderPlay(){
+  const r=R[i];locked=false;stage='play';persist();
+  $('qTitle').innerHTML=`Image ${i+1} <small>of ${N}</small>`;
+  $('frame').innerHTML=imgTag(r.img,`Image #${i+1}`)||'<div class="ph"><b>No image set</b>Add one in rounds.js</div>';
+  $('scoreNow').textContent=score();
+  floors(i);show('sPlay');
+}
+function answer(p){
+  if(locked||stage!=='play')return;locked=true;
+  picks[i]=p;const r=R[i],c=COPY[r.ans+p],pic=r.reveal||r.img;
+  $('rv').innerHTML=`<div class="rtop ${r.ans==='R'?'real':'ai'}"><span class="tag">${c.t} · You picked ${p==='R'?'REYAL':'AH-EE'}</span><h2>${c.h}</h2></div>${pic?`<div class="rthumb">${imgTag(pic,'')}</div>`:''}${r.note?`<p class="note">${esc(r.note)}</p>`:''}`;
+  const el=$('rv');el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
+  const last=i===N-1;
+  $('climb').textContent=last?'Last flight. The 6th floor is right up ahead.':`Climb up to ${i+2}F for the next image.`;
+  $('nextBtn').textContent=last?'I made it to 6F':`I'm on ${i+2}F`;
+  $('scoreNow').textContent=score();
+  stage='reveal';persist();floors(i+1);show('sReveal');
+  try{navigator.vibrate&&navigator.vibrate(c.t==='Correct'?40:[30,60,30])}catch(e){}
+}
+function next(){i++;if(i>=N)return end();renderPlay()}
+function end(){
+  stage='end';i=N;persist();
+  const s=score();
+  $('final').textContent=`${s}/${N}`;
+  $('finalMsg').textContent=s===N?'Perfect! Hindi ka maloloko ng AI.':s>=Math.ceil(N/2)?'Not bad. Sharp eyes, sleepy feet.':'Medyo nalinlang ka. Bawi sa palabas!';
+  $('showTitle').textContent=S.title||'';
+  $('showVenue').textContent=S.venue||'';
+  $('stories').innerHTML=(S.stories||[]).map(t=>`<li>${esc(t)}</li>`).join('');
+  $('recap').innerHTML=R.map((r,k)=>`<li><span>Image #${k+1}: ${r.ans==='R'?'REYAL':'AH-EE'}</span><span class="${picks[k]===r.ans?'y':'n'}">${picks[k]===r.ans?'Got it':'Missed'}</span></li>`).join('');
+  const a=$('site');if(S.site){a.href=S.site;a.textContent=S.site.replace(/^https?:\/\//,'')}
+  show('sEnd');
+}
+function reset(){i=0;picks=[];renderPlay()}
+
+// stars
+$('stars').innerHTML=Array.from({length:40},()=>`<circle cx="${(Math.random()*400).toFixed(0)}" cy="${(Math.random()*600).toFixed(0)}" r="${(Math.random()*1.4+.4).toFixed(1)}" opacity="${(Math.random()*.6+.3).toFixed(2)}"/>`).join('');
+
+$('playBtn').onclick=()=>{i=0;picks=[];renderPlay()};
+$('bR').onclick=()=>answer('R');$('bA').onclick=()=>answer('A');
+$('nextBtn').onclick=next;$('againBtn').onclick=reset;
+
+// resume if the phone locked mid-climb
+restore();floors(0);
+if(stage==='play'&&i<N)renderPlay();
+else if(stage==='reveal'&&i<N){stage='play';renderPlay()}
+else if(stage==='end')end();
+}
+</script>
+</body>
+</html>
